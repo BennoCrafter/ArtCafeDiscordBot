@@ -3,18 +3,18 @@ Main script to run
 
 This script initializes extensions and starts the bot
 """
+
 import os
 import sys
+from pathlib import Path
 
 import interactions
 from dotenv import load_dotenv
 
-from pathlib import Path
-
 from config import DEBUG, DEV_GUILD
-from src.data_handler import DataHandler
 from src import logutil
 from src.config import CONFIG
+from src.data_handler import DataHandler
 from src.load_gifs import load_gifs
 from src.translated_string import TranslatedString
 
@@ -40,9 +40,7 @@ if not os.environ.get(token_type):
 
 client = interactions.Client(
     token=os.environ.get(token_type),
-    activity=interactions.Activity(
-        name=str(TranslatedString("with colors")), type=interactions.ActivityType.PLAYING
-    ),
+    activity=interactions.Activity(name=str(TranslatedString("with colors")), type=interactions.ActivityType.PLAYING),
     intents=interactions.Intents.ALL,
     debug_scope=DEV_GUILD,
 )
@@ -68,6 +66,7 @@ def get_all_extensions(for_path: Path) -> list[Path]:
         paths.append(path)
     return paths
 
+
 def load_extensions(extensions: list[str]):
     for extension in extensions:
         try:
@@ -75,6 +74,7 @@ def load_extensions(extensions: list[str]):
             logger.info(f"Loaded extension {extension}")
         except interactions.errors.ExtensionLoadException as e:
             logger.exception(f"Failed to load extension {extension}.", exc_info=e)
+
 
 def setup():
     gifs_url: Path = Path("resources/gif_urls.json")
@@ -85,10 +85,10 @@ def setup():
     load_gifs(gifs_url)
     logger.info("Finished loading gifs")
 
-if __name__ == "__main__":
 
+if __name__ == "__main__":
     setup()
     data_handler = DataHandler.instance(Path("data.json"), default_template_file=Path("resources/data_template.json"))
 
-    load_extensions([f"{".".join(path.parent.parts)}.{path.stem}" for path in get_all_extensions(extensions_base_path)])
+    load_extensions([f"{'.'.join(path.parent.parts)}.{path.stem}" for path in get_all_extensions(extensions_base_path)])
     client.start()
