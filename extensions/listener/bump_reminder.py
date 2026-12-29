@@ -20,5 +20,6 @@ class BumpReminder(interactions.Extension):
         await event.message.add_reaction("❤️")
         # sleep for 2 hours
         await asyncio.sleep(60*60*2)
-        await event.message.channel.send(f"<@&{CONFIG.roles.bump}>")
+        if CONFIG.roles.bump:
+            await event.message.channel.send(f"<@&{CONFIG.roles.bump}>")
         await event.message.channel.send(embed=interactions.Embed("Bump Reminder", "It's time to bump the server! :tada:"))

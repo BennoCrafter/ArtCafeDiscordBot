@@ -94,9 +94,10 @@ class Ticket(interactions.Extension):
             custom_id="close_ticket"
         )
 
-        await ticket_channel.send(
-            content=f"<@&{CONFIG.roles.staff}>"
-        )
+        if CONFIG.roles.staff:
+            await ticket_channel.send(
+                content=f"<@&{CONFIG.roles.staff}>"
+            )
         await ticket_channel.send(
             content=str(TranslatedString("{0} Welcome to your ticket!", ctx.author.mention)),
             embed=embed,

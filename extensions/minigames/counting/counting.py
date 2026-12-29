@@ -9,6 +9,7 @@ from src import logutil
 from src.config import CONFIG
 from src.data_handler import DataHandler
 from src.translated_string import TranslatedString
+from src.utils.calculate import calculate
 
 logger = logutil.init_logger(os.path.basename(__file__))
 dh = DataHandler.instance()
@@ -25,15 +26,9 @@ class CountingMinigame(interactions.Extension):
         if event.message.author == self.bot.user:
             return
 
-        try:
-            result = eval(event.message.content)
-
-            if not isinstance(result, (int, float)):
-                return
-        except:
+        result = calculate(event.message.content)
+        if result is None:
             return
-
-        result = int(result)
 
         if event.message.author.id == self.prev_message_author:
             await self.error_reaction(event)
